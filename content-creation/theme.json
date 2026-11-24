@@ -1,0 +1,180 @@
+{
+  "name": "kdb+/q Explainer Theme",
+  "description": "Design system extracted from the KDBPdf content-creation toolkit. Structural slate scale with GitHub-dark code blocks, amber callouts, and green match highlights.",
+  "source": "content-creation/pdf_utils.py",
+
+  "modes": {
+    "light": {
+      "page": {
+        "background": "#F8FAFC",
+        "surface": "#FFFFFF"
+      },
+      "section": {
+        "background": "#E2E8F0",
+        "text": "#0F172A"
+      },
+      "text": {
+        "primary": "#1E1E1E",
+        "heading": "#0F172A",
+        "muted": "#64748B",
+        "footer": "#969696"
+      },
+      "border": {
+        "divider": "#CBD5E1"
+      },
+      "accent": "#388BFD",
+      "table": {
+        "headerBackground": "#0F172A",
+        "headerText": "#FFFFFF",
+        "rowEven": "#F1F5F9",
+        "rowOdd": "#FFFFFF"
+      },
+      "note": {
+        "background": "#FEF3C7",
+        "border": "#EAB308",
+        "text": "#785000"
+      },
+      "match": {
+        "background": "#BBF7D0",
+        "text": "#14532D",
+        "label": "#15803D"
+      }
+    },
+    "dark": {
+      "page": {
+        "background": "#0F172A",
+        "surface": "#1E293B"
+      },
+      "section": {
+        "background": "#334155",
+        "text": "#F8FAFC"
+      },
+      "text": {
+        "primary": "#E2E8F0",
+        "heading": "#F8FAFC",
+        "muted": "#94A3B8",
+        "footer": "#64748B"
+      },
+      "border": {
+        "divider": "#334155"
+      },
+      "accent": "#4FC1FF",
+      "table": {
+        "headerBackground": "#0D1117",
+        "headerText": "#E2E8F0",
+        "rowEven": "#1E293B",
+        "rowOdd": "#0F172A"
+      },
+      "note": {
+        "background": "#422006",
+        "border": "#D97706",
+        "text": "#FDE68A"
+      },
+      "match": {
+        "background": "#14532D",
+        "text": "#BBF7D0",
+        "label": "#BBF7D0"
+      }
+    }
+  },
+
+  "codeBlock": {
+    "note": "Same in both light and dark modes — already dark-native",
+    "background": "#161B22",
+    "border": "#374151",
+    "accentBar": "#388BFD",
+    "accentBarDark": "#4FC1FF",
+    "syntax": {
+      "comment":  "#6A9955",
+      "symbol":   "#4FC1FF",
+      "keyword":  "#DCDC64",
+      "string":   "#CE9178",
+      "number":   "#B5CEA8",
+      "operator": "#B4B4B4",
+      "default":  "#C8C8C8"
+    }
+  },
+
+  "typography": {
+    "fontSans": ["Inter", "Helvetica", "Arial", "sans-serif"],
+    "fontMono": ["JetBrains Mono", "Courier New", "monospace"],
+    "fontSizeCode": "0.8125rem",
+    "lineHeightCode": "1.6"
+  },
+
+  "spacing": {
+    "note": "Table label sits in muted text (#64748B), one step above divider",
+    "tableLabelColor": "#64748B",
+    "codeBlockPaddingLeft": "7mm equiv — leave space for accent bar"
+  },
+
+  "tailwindTokens": {
+    "note": "Drop these into theme.extend.colors in tailwind.config.js",
+    "brand": {
+      "950": "#0F172A",
+      "900": "#161B22",
+      "800": "#1E293B",
+      "700": "#334155",
+      "600": "#475569",
+      "400": "#94A3B8",
+      "300": "#CBD5E1",
+      "200": "#E2E8F0",
+      "100": "#F1F5F9",
+      "50":  "#F8FAFC"
+    },
+    "accent": {
+      "DEFAULT": "#388BFD",
+      "light":   "#4FC1FF"
+    },
+    "syntax": {
+      "comment":  "#6A9955",
+      "symbol":   "#4FC1FF",
+      "keyword":  "#DCDC64",
+      "string":   "#CE9178",
+      "number":   "#B5CEA8",
+      "operator": "#B4B4B4",
+      "default":  "#C8C8C8"
+    },
+    "note": {
+      "bg":          "#FEF3C7",
+      "border":      "#EAB308",
+      "text":        "#785000",
+      "dark-bg":     "#422006",
+      "dark-border": "#D97706",
+      "dark-text":   "#FDE68A"
+    },
+    "match": {
+      "bg":        "#BBF7D0",
+      "text":      "#14532D",
+      "label":     "#15803D",
+      "dark-bg":   "#14532D",
+      "dark-text": "#BBF7D0"
+    }
+  },
+
+  "cssVariables": {
+    "note": "Set on :root for light, override on .dark for dark mode",
+    "vars": {
+      "--bg-page":            { "light": "#F8FAFC",  "dark": "#0F172A"  },
+      "--bg-surface":         { "light": "#FFFFFF",  "dark": "#1E293B"  },
+      "--bg-section":         { "light": "#E2E8F0",  "dark": "#334155"  },
+      "--bg-row-even":        { "light": "#F1F5F9",  "dark": "#1E293B"  },
+      "--bg-row-odd":         { "light": "#FFFFFF",  "dark": "#0F172A"  },
+      "--bg-code":            { "light": "#161B22",  "dark": "#161B22"  },
+      "--text-primary":       { "light": "#1E1E1E",  "dark": "#E2E8F0"  },
+      "--text-heading":       { "light": "#0F172A",  "dark": "#F8FAFC"  },
+      "--text-muted":         { "light": "#64748B",  "dark": "#94A3B8"  },
+      "--text-footer":        { "light": "#969696",  "dark": "#64748B"  },
+      "--border-divider":     { "light": "#CBD5E1",  "dark": "#334155"  },
+      "--border-code":        { "light": "#374151",  "dark": "#374151"  },
+      "--accent":             { "light": "#388BFD",  "dark": "#4FC1FF"  },
+      "--note-bg":            { "light": "#FEF3C7",  "dark": "#422006"  },
+      "--note-border":        { "light": "#EAB308",  "dark": "#D97706"  },
+      "--note-text":          { "light": "#785000",  "dark": "#FDE68A"  },
+      "--match-bg":           { "light": "#BBF7D0",  "dark": "#14532D"  },
+      "--match-text":         { "light": "#14532D",  "dark": "#BBF7D0"  },
+      "--table-header-bg":    { "light": "#0F172A",  "dark": "#0D1117"  },
+      "--table-header-text":  { "light": "#FFFFFF",  "dark": "#E2E8F0"  }
+    }
+  }
+}

@@ -1,8 +1,9 @@
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 
-Q_BUILTINS = {'xasc', 'xdesc', 'aj', 'aj0', 'show', 'select', 'from',
-               'where', 'by', 'update', 'delete', 'exec', 'lj', 'ij', 'pj'}
+Q_BUILTINS = {'xasc', 'xdesc', 'xbar', 'aj', 'aj0', 'show', 'select', 'from',
+               'where', 'by', 'update', 'delete', 'exec', 'lj', 'ij', 'pj',
+               'sum', 'avg', 'first', 'last', 'max', 'min', 'count'}
 
 SYNTAX = {
     'comment':  (106, 153, 85),
