@@ -64,7 +64,7 @@ class _InnerPDF(FPDF):
     def header(self):
         self.set_fill_color(15, 23, 42)
         self.rect(0, 0, 210, 20, 'F')
-        self.set_font("Helvetica", "B", 13)
+        self.set_font("Helvetica", "B", 14)
         self.set_text_color(255, 255, 255)
         self.set_y(5)
         self.cell(0, 10, self._title, align="C",
@@ -140,26 +140,26 @@ class KDBPdf:
 
     def section(self, title):
         p = self._p
-        p.set_font("Helvetica", "B", 14)
+        p.set_font("Helvetica", "B", 15)
         p.set_text_color(15, 23, 42)
         p.set_fill_color(226, 232, 240)
-        p.cell(0, 10, f"  {title}", new_x=XPos.LMARGIN, new_y=YPos.NEXT, fill=True)
+        p.cell(0, 11, f"  {title}", new_x=XPos.LMARGIN, new_y=YPos.NEXT, fill=True)
         p.ln(3)
 
     def body(self, text, indent=0):
         p = self._p
-        p.set_font("Helvetica", "", 12)
+        p.set_font("Helvetica", "", 13)
         p.set_text_color(30, 30, 30)
         p.set_x(p.l_margin + indent)
-        p.multi_cell(0, 7, text)
+        p.multi_cell(0, 8, text)
         p.ln(2)
 
     def bullet(self, text):
         p = self._p
-        p.set_font("Helvetica", "", 12)
+        p.set_font("Helvetica", "", 13)
         p.set_text_color(30, 30, 30)
         p.set_x(p.l_margin)
-        p.multi_cell(0, 7, f"- {text}")
+        p.multi_cell(0, 8, f"- {text}")
 
     def note_box(self, lines):
         p = self._p
@@ -167,14 +167,14 @@ class KDBPdf:
         p.set_draw_color(234, 179, 8)
         p.set_line_width(0.4)
         x = p.l_margin
-        h = len(lines) * 7 + 7
+        h = len(lines) * 8 + 8
         p.rect(x, p.get_y(), 190, h, 'FD')
-        p.set_font("Helvetica", "", 11)
+        p.set_font("Helvetica", "", 12)
         p.set_text_color(120, 80, 0)
         p.set_y(p.get_y() + 3)
         for line in lines:
             p.set_x(x + 3)
-            p.cell(0, 7, line, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+            p.cell(0, 8, line, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         p.ln(4)
 
     def divider(self):
@@ -186,9 +186,9 @@ class KDBPdf:
 
     def highlighted_code_block(self, lines):
         p = self._p
-        p.set_font("Courier", "", 11)
+        p.set_font("Courier", "", 12)
         x0 = p.l_margin
-        lh = 8
+        lh = 9
         h = len(lines) * lh + 6
         block_y = p.get_y()
         p.set_fill_color(22, 27, 34)

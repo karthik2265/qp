@@ -1,25 +1,26 @@
 import pykx as kx
-import matplotlib.pyplot as plt
+from sentence_transformers import SentenceTransformer
 
 q = kx.q
 
-q('.pq: use `kx.pq;')
-q('w: select from .pq.pq`:weather.parquet;')
-q('update temperatureC: (temperatureF - 32) * 5%9 from `w;')
-q('v: ("PIF"; enlist ",") 0: `:vitals.csv;')
-q('firstDay: first exec distinct `date$time from w;')
-q('fdw: `time xasc (select from w where time.date = firstDay);')
-q('v: `time xasc v;')
-q('vw: aj[`time;v;fdw];')
+q('d: ("I*"; enlist ",") 0: `:logfile.csv')
 
-vw = q('vw').pd()
-hsp = vw[(vw['heartRate'] > 100) & (vw['temperatureF'] > 77)]
+texts = [t.decode() for t in q('d`text').py()]
 
-plt.scatter(vw['heartRate'], vw['temperatureF'], alpha=0.3, label='Normal')
-plt.scatter(hsp['heartRate'], hsp['temperatureF'], color='red', alpha=0.7, label='High stress')
-plt.xlabel('Heart Rate')
-plt.ylabel('Temperature (F)')
-plt.title('Heart Rate vs Temperature')
-plt.legend()
-plt.show()
+model = SentenceTransformer('paraphrase-MiniLM-L3-v2')
+embeddings = model.encode(texts)
 
+q['embeddings'] = embeddings
+q('d: update embedding: embeddings from d')
+
+# encode the query phrase and pass to q
+q['query_vec'] = model.encode("rescue search mission")
+
+# flat search: returns (distances; indices)
+q('.ai: use `kx.ai')
+q('embs: `real$ d`embedding')
+q('res: .ai.flat.search[embs; `real$ query_vec; 5; `L2]')
+# fetch the matching rows using the returned indices
+q('show first res')
+matches = q('d (last res)')
+print(matches)
