@@ -186,7 +186,10 @@ class KDBPdf:
 
     def highlighted_code_block(self, lines):
         p = self._p
-        p.set_font("Courier", "", 12)
+        # Disable auto page break so the token-by-token set_xy loop never
+        # triggers a mid-block page break that resets x and scatters tokens.
+        p.set_auto_page_break(False)
+        p.set_font("Courier", "", 11)
         x0 = p.l_margin
         lh = 9
         h = len(lines) * lh + 6
@@ -210,8 +213,16 @@ class KDBPdf:
             y += lh
         p.set_text_color(30, 30, 30)
         p.set_y(block_y + h + 5)
+        p.set_auto_page_break(True, margin=18)
 
     def data_table(self, x0, y0, label, headers, col_w, rows, highlight_rows=None):
+        # IMPORTANT: data_table uses absolute set_xy positioning throughout.
+        # fpdf's internal y cursor is NOT updated after this call.
+        # Always compute table bottom manually:
+        #   y0 = doc.get_y()
+        #   doc.data_table(x0=10, y0=y0, ...)
+        #   table_bottom = y0 + 7 + 9 + len(rows) * 9
+        #   doc.set_y(table_bottom + 8)
         p = self._p
         highlight_rows = highlight_rows or []
         p.set_font("Helvetica", "B", 10)

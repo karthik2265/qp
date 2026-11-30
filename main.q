@@ -1,10 +1,16 @@
-// read the log file - skip header row, build table
-d: ("I*"; enlist ",") 0: `:logfile.csv;
-// load PyKX and generate embeddings via sentence-transformers
-\l /opt/anaconda3/lib/python3.13/site-packages/pykx/pykx.q
-.pykx.pyexec "from sentence_transformers import SentenceTransformer";
-.pykx.pyexec "model = SentenceTransformer('paraphrase-MiniLM-L3-v2')";
-encode: .pykx.eval "lambda texts: model.encode([t.decode() for t in texts]).tolist()";
-
-// update table with float embedding vectors (batch encode for efficiency)
-d: update embedding: `float$ encode[text] from d;
+x: "earth";
+y: "empty";
+c: x = y;
+idxes: where c=0;
+getCuts: {[res;idx]
+  if[0=count res; res ,: enlist enlist idx; :res];
+  l: last res;
+  if[0=count l; l ,: idx; res[(count res)-1]:l; :res];
+  pi: last l;
+  if[1=idx-pi; l ,: idx; res[(count res)-1]:l; :res];
+  res ,: enlist enlist idx;
+  res
+  }
+cuts: (enlist ()) getCuts/ idxes;
+ans: {[c] (x[c];y[c])} each cuts;
+show ans;
